@@ -1,0 +1,150 @@
+# Über den GitHub Copilot Cloud-Agenten
+
+Copilot kann ein Repository analysieren, einen Implementierungsplan erstellen und Codeänderungen in einem Branch vornehmen. Sie können die Änderungen überprüfen, iterativ vorgehen und einen Pull Request erstellen, sobald Sie bereit sind.
+
+## Übersicht über den Copilot-Cloud-Agenten
+
+Mit dem Copilot Cloud-Agenten kann GitHub Copilot unabhängig im Hintergrund arbeiten und Aufgaben erledigen, genau wie ein menschlicher Entwickler.
+
+Der Copilot Cloud-Agent kann:
+
+* Recherchiere ein Repository
+* Implementierungspläne erstellen
+* Fehler beheben
+* Schrittweise Implementierung neuer Funktionen
+* Verbesserung der Testabdeckung
+* Dokumentation aktualisieren
+* Technische Schulden abbauen
+* Merge-Konflikte lösen
+
+Wenn Sie Aufgaben an den Copilot-Cloud-Agenten delegieren, können Sie Folgendes tun:
+
+* Verwenden Sie das Agenten-Panel oder andere Agenten-Einstiegspunkte auf GitHub.com, damit Copilot in einem Branch recherchiert, plant und Codeänderungen vornimmt und diese iterativ durchführt, bevor ein Pull Request erstellt wird. Sie können in Ihrer Eingabeaufforderung auch angeben, dass ein Pull Request sofort erstellt werden soll. Siehe [Recherchieren, Planen und Iterieren von Codeänderungen mit dem Copilot Cloud-Agenten](/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate).
+* Weisen Sie Copilot an, einen neuen Pull Request von anderen Einstiegspunkten aus zu öffnen, einschließlich GitHub Issues und Visual Studio Code. Siehe [Starten von GitHub Copilot-Sitzungen](/en/copilot/how-tos/use-copilot-agents/cloud-agent/start-copilot-sessions).
+* Erwähnen Sie `@copilot` in einem Kommentar zu einem bestehenden Pull Request, um Änderungen anzufordern. Siehe [Verwendung des Copilot Cloud-Agenten auf GitHub](/en/copilot/how-tos/use-copilot-agents/cloud-agent/use-cloud-agent-on-github).
+* Richten Sie eine Automatisierung ein, um Copilot automatisch, nach einem Zeitplan oder als Reaktion auf Ereignisse wie das Öffnen eines Tickets auszuführen. Siehe [Über Copilot-Automatisierungen](/en/copilot/concepts/agents/cloud-agent/about-automations).
+* Weisen Sie Copilot Sicherheitswarnungen aus Sicherheitskampagnen zu. Siehe [Beheben von Warnungen in einer Sicherheitskampagne](/en/code-security/how-tos/manage-security-alerts/remediate-alerts-at-scale/fixing-alerts-in-security-campaign#assigning-alerts-to-copilot-cloud-agent).
+
+Der Copilot-Cloud-Agent wertet die ihm zugewiesene Aufgabe anhand Ihrer Eingabeaufforderung aus.
+
+Während der Arbeit an einer Codierungsaufgabe hat der Copilot-Cloud-Agent Zugriff auf seine eigene temporäre Entwicklungsumgebung, die von GitHub Actions unterstützt wird. Dort kann er Ihren Code untersuchen, Änderungen vornehmen, automatisierte Tests und Linter ausführen und vieles mehr.
+
+[!HINWEIS] Gründliche Recherche, Planung und iterative Codeänderungen vor dem Erstellen eines Pull Requests sind nur mit dem Copilot Cloud-Agent auf GitHub.com möglich. Cloud-Agent-Integrationen (wie Azure Boards, JIRA, Linear, Slack oder Teams) unterstützen lediglich das direkte Erstellen von Pull Requests.
+
+### Vorteile gegenüber herkömmlichen KI-Workflows
+
+Bei effektiver Nutzung bietet der Copilot-Cloud-Agent Produktivitätsvorteile gegenüber herkömmlichen KI-Assistenten in IDEs:
+
+Mit KI-Assistenten in IDEs findet die Programmierung lokal statt. Einzelne Entwickler arbeiten in synchronen Sitzungen mit dem KI-Assistenten zusammen. Entscheidungen, die während der Sitzung getroffen werden, werden nicht protokolliert und gehen verloren, solange sie nicht committet werden. Obwohl der Assistent beim Schreiben von Code hilft, sind für den Entwickler weiterhin viele manuelle Schritte erforderlich: Branch erstellen, Commit-Nachrichten verfassen, Änderungen pushen, Pull Request öffnen, PR-Beschreibung schreiben, Review einholen, in der IDE iterieren und den Vorgang wiederholen. Diese Schritte sind zeitaufwendig und erfordern Aufwand, der sich bei einfachen oder routinemäßigen Problemen oft nicht lohnt.
+
+Mit dem **Copilot Cloud-Agenten** findet die gesamte Codierung und Iteration **direkt auf GitHub** statt. Sie können Copilot beauftragen, ein Repository zu **recherchieren**, einen Plan zu **erstellen** und Codeänderungen in einem Branch **vorzunehmen** – alles, bevor Sie einen Pull Request öffnen. Sie können mehrere benutzerdefinierte Agenten erstellen, die auf verschiedene Aufgaben spezialisiert sind. Copilot **automatisiert** das Erstellen von Branches, das Schreiben von Commit-Nachrichten und das Pushen. Entwickler lassen die Agenten **im Hintergrund arbeiten** und erstellen dann einen Pull Request, sobald sie bereit sind. Die Arbeit auf GitHub sorgt für **Transparenz**, da jeder Schritt in einem Commit festgehalten und in den Logs nachvollzogen wird, und eröffnet dem gesamten Team neue Möglichkeiten zur Zusammenarbeit.
+
+### Gemeinsamer Kontext zwischen Copilot Chat- und Copilot Cloud-Agent-Sitzungen
+
+Wenn Sie eine Copilot-Cloud-Agent-Sitzung über Copilot Chat auf GitHub starten, wird der Kontext Ihres Chats in die Sitzung übernommen. Sie können während der Sitzung weiter chatten und im selben Gespräch Nachfragen zum Fortschritt stellen. Weitere Informationen finden Sie unter [Agent-Sitzungen verwalten](/en/copilot/how-tos/copilot-on-github/use-copilot-agents/manage-and-track-agents).
+
+## Copilot Cloud-Agent versus Agentenmodus
+
+Der Copilot Cloud-Agent unterscheidet sich vom „Agentenmodus“ Ihrer IDE. Er arbeitet autonom in einer GitHub Actions-basierten Umgebung und erledigt Entwicklungsaufgaben, die über GitHub-Issues oder GitHub Copilot Chat-Aufforderungen zugewiesen werden. Er kann ein Repository analysieren, einen Plan erstellen, Codeänderungen in einem Branch vornehmen und optional einen Pull Request öffnen. Im Gegensatz dazu führt der Agentenmodus Ihrer IDE autonome Änderungen direkt in Ihrer lokalen Entwicklungsumgebung durch. Weitere Informationen zum Agentenmodus finden Sie unter [Fragen an GitHub Copilot in Ihrer IDE stellen](/en/copilot/how-tos/chat-with-copilot/chat-in-ide).
+
+## Optimierung der Softwareentwicklung mit dem Copilot-Cloud-Agenten
+
+Die Zuweisung von Aufgaben an den Copilot-Cloud-Agenten kann Ihren Softwareentwicklungs-Workflow verbessern.
+
+Sie können beispielsweise den Copilot Cloud-Agenten einfachen Aufgaben in Ihrem Backlog zuweisen, indem Sie „Copilot“ als Bearbeiter auswählen. So können Sie weniger Zeit mit diesen Aufgaben verbringen und sich stattdessen komplexeren, interessanteren oder kreativen Aufgaben widmen. Der Copilot Cloud-Agent kann sich um „Nice-to-have“-Aufgaben kümmern, die die Qualität Ihres Codes oder Produkts verbessern, aber oft im Backlog verbleiben, während Sie sich auf dringendere Aufgaben konzentrieren.
+
+Durch die Nutzung des Copilot-Cloud-Agenten als zusätzliche Programmierressource können Sie Aufgaben starten, die Sie sonst aufgrund fehlender Ressourcen möglicherweise nicht angegangen wären. Beispielsweise können Sie Tickets erstellen, um Code zu refaktorisieren oder die Protokollierung zu erweitern, und diese dann direkt Copilot zuweisen.
+
+Sie können den Copilot Cloud-Agenten auch verwenden, um ein Repository zu analysieren und einen Plan zu erstellen, bevor Sie Code schreiben. Dies hilft Ihnen, die Funktionsweise einer Codebasis zu verstehen oder sich auf ein Vorgehen zu einigen, bevor Sie Änderungen übernehmen. Siehe [Recherchieren, planen und iterieren Sie Codeänderungen mit dem Copilot Cloud-Agenten](/en/copilot/how-tos/copilot-on-github/use-copilot-agents/research-plan-iterate).
+
+Der Copilot-Cloud-Agent kann eine Aufgabe starten, die Sie anschließend selbst übernehmen und weiterbearbeiten. Indem Sie die erste Aufgabe an Copilot delegieren, sparen Sie Zeit, die Sie sonst für wiederkehrende Tätigkeiten wie den Aufbau des Gerüsts für ein neues Projekt aufwenden müssten.
+
+Sie können spezialisierte, benutzerdefinierte Agenten für verschiedene Aufgaben erstellen. Beispielsweise einen Agenten für die Frontend-Entwicklung mit Fokus auf React-Komponenten und Styling, einen Dokumentationsagenten für das Schreiben und Aktualisieren technischer Dokumentation oder einen Testagenten für die Generierung umfassender Unit-Tests. Jeder benutzerdefinierte Agent lässt sich mit spezifischen Eingabeaufforderungen und Tools an seine jeweilige Aufgabe anpassen.
+
+## Messung der Ergebnisse von Pull-Requests für den Copilot-Cloud-Agenten
+
+Unternehmensadministratoren und Organisationsinhaber können die Copilot-Nutzungsmetriken nutzen, um die Ergebnisse von Pull-Anfragen zu analysieren, die vom Copilot-Cloud-Agenten erstellt wurden.
+
+Die Copilot-Nutzungsmetrik-APIs umfassen Metriken zum Lebenszyklus von Pull-Requests, wie zum Beispiel:
+
+* Die Gesamtzahl der erstellten und zusammengeführten Pull-Requests
+* Die Anzahl der vom Copilot-Cloud-Agenten erstellten und zusammengeführten Pull-Requests
+* Mittlere Zeit bis zum Zusammenführen zusammengeführter Pull-Anfragen, einschließlich Pull-Anfragen, die vom Copilot-Cloud-Agenten erstellt wurden.
+
+Mithilfe dieser Metriken können Sie die Nutzung des Copilot Cloud-Agenten verfolgen und Veränderungen im Pull-Request-Durchsatz sowie in der Merge-Zeit im Zeitverlauf überwachen. Siehe [GitHub Copilot-Nutzungsmetriken](/en/copilot/concepts/copilot-usage-metrics/copilot-metrics).
+
+## Integration des Copilot-Cloud-Agenten mit Drittanbieter-Tools
+
+Sie können den Copilot-Cloud-Agenten auch aus externen Tools aufrufen, um Copilot Aufgaben zuzuweisen, Kontextinformationen bereitzustellen und Pull Requests zu öffnen, ohne Ihren Workflow zu verlassen. Weitere Informationen finden Sie unter [Über Copilot-Integrationen](/en/copilot/concepts/tools/about-copilot-integrations).
+
+## Copilot-Cloud-Agent verfügbar machen
+
+Bevor Sie dem Copilot-Cloud-Agenten Aufgaben zuweisen können, muss dieser aktiviert sein. Der Copilot-Cloud-Agent ist in allen kostenpflichtigen Copilot-Tarifen enthalten.
+
+Wenn Sie Abonnent von GitHub Copilot Business oder GitHub Copilot Enterprise sind, muss ein Administrator die entsprechende Richtlinie aktivieren, bevor Sie den Agenten verwenden können.
+
+Repository-Besitzer können auswählen, ob einige oder alle Repositories vom Copilot-Cloud-Agenten ausgeschlossen werden sollen.
+
+Siehe [Zugriffsverwaltung für den GitHub Copilot Cloud-Agenten](/en/copilot/concepts/agents/cloud-agent/access-management).
+
+## KI-Modelle für den Copilot-Cloud-Agenten
+
+Je nachdem, wie Sie Ihren Copilot-Cloud-Agent-Auftrag starten, können Sie das vom Copilot-Cloud-Agenten verwendete Modell auswählen. Je nach Art der Aufgaben, die Sie Copilot stellen, können unterschiedliche Modelle bessere Ergebnisse liefern oder nützlichere Antworten geben.
+
+Siehe [Ändern des KI-Modells für den GitHub Copilot Cloud-Agenten](/en/copilot/how-tos/use-copilot-agents/cloud-agent/changing-the-ai-model).
+
+## Verbesserung des Wissens des Copilot-Cloud-Agenten über ein Repository
+
+Je besser der Copilot-Cloud-Agent den Code in Ihrem Repository, die verwendeten Tools sowie Ihre Codierungsstandards und -praktiken kennt, desto effektiver arbeitet er. Es gibt zwei Möglichkeiten, das Wissen des Copilot-Cloud-Agenten über ein Repository zu erweitern.
+
+* **Benutzerdefinierte Anweisungen**
+
+  Dies sind kurze, natürlichsprachliche Anweisungen, die Sie verfassen und als eine oder mehrere Dateien in einem Repository speichern. Wenn Sie Inhaber einer Organisation auf GitHub sind, können Sie außerdem benutzerdefinierte Anweisungen in den Einstellungen Ihrer Organisation definieren. Siehe [Informationen zum Anpassen von GitHub Copilot-Antworten](/en/copilot/concepts/prompting/response-customization?tool=webui#about-repository-custom-instructions).
+
+* **Copilot Memory** (öffentliche Vorschau)
+
+  Mit einem Copilot Pro-, Copilot Pro+- oder Copilot Max-Abo können Sie Copilot Memory aktivieren. Dadurch speichert Copilot nützliche Details zu einem Repository. Der Copilot Cloud-Agent kann diese Informationen dann bei der Arbeit im Repository nutzen. Weitere Informationen finden Sie unter [Über GitHub Copilot Memory](/en/copilot/concepts/agents/copilot-memory).
+
+## Kosten für die Nutzung des Copilot Cloud-Agenten
+
+Der Copilot-Cloud-Agent nutzt GitHub Actions-Minuten und KI-Credits. Die verbrauchten KI-Credits hängen vom verwendeten Modell und der Anzahl der während der Sitzung verarbeiteten Token ab.
+
+Innerhalb Ihrer enthaltenen GitHub Actions-Minuten und KI-Credits können Sie den Copilot Cloud-Agenten ohne zusätzliche Kosten nutzen. Siehe [Nutzungsbasierte Abrechnung für Organisationen und Unternehmen](/en/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises).
+
+Die Codeüberprüfung mit Copilot verbraucht auch GitHub Actions-Minuten für private Repositories. Siehe [GitHub Actions Abrechnung](/en/billing/concepts/product-billing/github-actions#copilot-code-review-and-github-actions-minutes).
+
+## Anpassen des Copilot-Cloud-Agenten
+
+Sie können den Copilot-Cloud-Agenten auf verschiedene Arten anpassen:
+
+* **Benutzerdefinierte Anweisungen**: Mit benutzerdefinierten Anweisungen können Sie Copilot zusätzlichen Kontext zu Ihrem Projekt und dessen Erstellung, Test und Validierung bereitstellen. Siehe [Hinzufügen benutzerdefinierter Repository-Anweisungen für GitHub Copilot](/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions).
+* **Model Context Protocol (MCP)-Server**: MCP-Server ermöglichen Copilot den Zugriff auf verschiedene Datenquellen und Tools. Die Repository-MCP-Einstellungen auf GitHub gelten sowohl für den Copilot Cloud Agent als auch für die Copilot-Codeüberprüfung. Der GitHub-MCP-Server und der Playwright-MCP-Server sind für beide Funktionen standardmäßig aktiviert. Weitere Informationen finden Sie unter [MCP-Server für Ihr Repository konfigurieren](/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
+* **Benutzerdefinierte Agenten**: Mit benutzerdefinierten Agenten können Sie verschiedene spezialisierte Versionen von Copilot für unterschiedliche Aufgaben erstellen. Beispielsweise können Sie Copilot so anpassen, dass er die Aufgaben eines Frontend-Experten gemäß den Richtlinien Ihres Teams übernimmt. Weitere Informationen finden Sie unter [Über benutzerdefinierte Agenten](/en/copilot/concepts/agents/cloud-agent/about-custom-agents).
+* **Hooks**: Mit Hooks können Sie an wichtigen Punkten während der Agentenausführung benutzerdefinierte Shell-Befehle ausführen und so Validierung, Protokollierung, Sicherheitsprüfungen oder Workflow-Automatisierung hinzufügen. Siehe [Über Hooks für GitHub Copilot](/en/copilot/concepts/agents/hooks).
+* **Fähigkeiten**: Fähigkeiten ermöglichen es Ihnen, die Fähigkeiten von Copilot zu erweitern, um mithilfe von Anweisungen, Skripten und Ressourcen spezielle Aufgaben auszuführen. Siehe [Über Agentenfähigkeiten](/en/copilot/concepts/agents/about-agent-skills).
+
+## Einschränkungen des Copilot-Cloud-Agenten
+
+Der Copilot Cloud-Agent weist gewisse Einschränkungen im Softwareentwicklungs-Workflow und in der Kompatibilität mit anderen Funktionen auf.
+
+### Einschränkungen im Softwareentwicklungs-Workflow des Copilot-Cloud-Agenten
+
+* **Copilot kann Änderungen nur in dem Repository vornehmen, das beim Start eines Tasks angegeben wurde.** Copilot kann nicht in einem Durchlauf Änderungen in mehreren Repositories vornehmen.
+* **Standardmäßig kann Copilot nur auf den Kontext des Repositorys zugreifen, das beim Start einer Aufgabe angegeben wurde.** Der Copilot MCP-Server ist standardmäßig so konfiguriert, dass Copilot auf den Kontext (z. B. Issues und frühere Pull Requests) des Repositorys zugreifen kann, in dem es ausgeführt wird. Sie können den Zugriff jedoch über die Repository-MCP-Einstellungen erweitern. Siehe [Konfigurieren von MCP-Servern für Ihr Repository](/en/copilot/how-tos/copilot-on-github/customize-copilot/configure-mcp-servers).
+* **Copilot kann immer nur an einem Branch gleichzeitig arbeiten** und kann genau einen Pull Request öffnen, um jede ihm zugewiesene Aufgabe zu bearbeiten.
+* **Jede Copilot-Cloud-Agent-Sitzung hat eine maximale Ausführungszeit von 59 Minuten.** Dies ist ein festes Limit, das nicht verlängert oder umgangen werden kann. Überschreitet eine Aufgabe dieses Limit, wird die Sitzung beendet. Bei komplexen Aufgaben, die mehr Zeit in Anspruch nehmen, empfiehlt es sich, die Arbeit in kleinere, fokussiertere Aufgaben aufzuteilen. Sie können ein kürzeres Timeout über die Einstellung `timeout-minutes` in Ihrer Datei `copilot-setup-steps.yml` konfigurieren. Siehe [Entwicklungsumgebung konfigurieren](/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/customize-the-agent-environment).
+
+### Einschränkungen der Kompatibilität des Copilot-Cloud-Agenten mit anderen Funktionen
+
+* **Copilot kann bestimmte Regeln, die für Ihr Repository konfiguriert sind, nicht einhalten.** Wenn Sie ein Regelset oder eine Branch-Schutzregel konfiguriert haben, die nicht mit dem Copilot Cloud-Agenten kompatibel ist, wird der Zugriff auf den Agenten blockiert. Beispielsweise kann eine Regel, die nur bestimmte Commit-Autoren zulässt, verhindern, dass der Copilot Cloud-Agent Pull Requests erstellt oder aktualisiert. Wenn die Regel mithilfe von Regelsets konfiguriert wurde, können Sie Copilot als Bypass-Aktor hinzufügen, um den Zugriff zu ermöglichen. Siehe [Erstellen von Regelsets für ein Repository](/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository#granting-bypass-permissions-for-your-branch-or-tag-ruleset).
+* **Der Copilot Cloud-Agent funktioniert nur mit Repositories, die auf GitHub gehostet werden.** Wenn Ihr Repository auf einer anderen Code-Hosting-Plattform gespeichert ist, kann Copilot es nicht verarbeiten.
+
+## Praktische Übung
+
+Probieren Sie die Übung „Erweitern Sie Ihr Team mit dem Copilot Cloud-Agenten“ (https://github.com/skills/expand-your-team-with-copilot/?ref_product=copilot\&ref_type=engagement\&ref_style=text) aus, um praktische Erfahrungen mit dem Copilot Cloud-Agenten zu sammeln.
+
+## Weiterführende Informationen
+
+* [GitHub Copilot Cloud-Agent](/en/copilot/how-tos/use-copilot-agents/cloud-agent) Anleitungen
+* [Über benutzerdefinierte Agenten](/en/copilot/concepts/agents/cloud-agent/about-custom-agents)
+* [Anwendungskarte: GitHub Copilot Agents](/en/copilot/responsible-use/agents)
